@@ -4918,6 +4918,198 @@ window.SITE_PROPS={
    "card": "villa-prueba-muxnj0ikncn",
    "home": false,
    "visible": false
+  },
+  {
+   "id": "pershing-90",
+   "name": "PERSHING 90",
+   "type": "Yate",
+   "zone": "Miami",
+   "area": "",
+   "len": 90,
+   "dur": "4 · 6",
+   "beds": null,
+   "baths": null,
+   "guests": 13,
+   "extra": [],
+   "ops": [
+    "alquiler"
+   ],
+   "tags": [],
+   "short": {
+    "es": "con jacuzzi en cubierta",
+    "en": "with a deck Jacuzzi",
+    "pt": "com jacuzzi no deck"
+   },
+   "lead": {
+    "es": "Noventa pies de diseño italiano para recorrer la bahía de Biscayne, con jacuzzi en cubierta y tripulación a bordo.",
+    "en": "Ninety feet of Italian design to cruise Biscayne Bay, with a deck Jacuzzi and crew on board.",
+    "pt": "Noventa pés de design italiano para navegar pela baía de Biscayne, com jacuzzi no deck e tripulação a bordo."
+   },
+   "desc": {
+    "es": "Rápido, deportivo y de líneas inconfundibles, el Pershing 90 es uno de los íconos del diseño náutico italiano. Recibe hasta 13 invitados en salidas privadas de 4 o 6 horas por la bahía de Biscayne, con salida desde el río Miami. A bordo hay jacuzzi en cubierta, colchoneta flotante para disfrutar del agua, aire acondicionado y sonido Bluetooth, y el capitán y la tripulación se ocupan de todo. Se puede sumar DJ, bartender o chef para convertir la salida en una celebración.",
+    "en": "Fast, sporty and instantly recognizable, the Pershing 90 is one of the icons of Italian yacht design. It welcomes up to 13 guests for private four- or six-hour charters across Biscayne Bay, departing from the Miami River. On board you’ll find a Jacuzzi on deck, a floating mat for time in the water, air conditioning and a Bluetooth sound system, while the captain and crew take care of everything. Add a DJ, bartender or private chef to turn the day into a celebration.",
+    "pt": "Rápido, esportivo e de linhas inconfundíveis, o Pershing 90 é um dos ícones do design náutico italiano. Recebe até 13 convidados em passeios privados de 4 ou 6 horas pela baía de Biscayne, com saída pelo rio Miami. A bordo há jacuzzi no deck, tapete flutuante para curtir a água, ar-condicionado e som Bluetooth, e o capitão e a tripulação cuidam de tudo. Dá para incluir DJ, bartender ou chef e transformar o passeio em uma celebração."
+   },
+   "svc": {
+    "es": [
+     "Capitán y tripulación",
+     "Combustible dentro de la bahía de Miami",
+     "Hielo y agua"
+    ],
+    "en": [
+     "Captain and crew",
+     "Fuel within the Miami Bay area",
+     "Ice and water"
+    ],
+    "pt": [
+     "Capitão e tripulação",
+     "Combustível na região da baía de Miami",
+     "Gelo e água"
+    ]
+   },
+   "amen": {
+    "es": [
+     "Jacuzzi en cubierta",
+     "Aire acondicionado",
+     "Sonido Bluetooth",
+     "Microondas y heladera",
+     "Colchoneta flotante",
+     "A pedido: DJ, bartender y chef"
+    ],
+    "en": [
+     "Deck Jacuzzi",
+     "Air conditioning",
+     "Bluetooth sound system",
+     "Microwave and refrigerator",
+     "Floating mat",
+     "On request: DJ, bartender and chef"
+    ],
+    "pt": [
+     "Jacuzzi no deck",
+     "Ar-condicionado",
+     "Som Bluetooth",
+     "Micro-ondas e geladeira",
+     "Tapete flutuante",
+     "Sob consulta: DJ, bartender e chef"
+    ]
+   },
+   "photos": [
+    {
+     "id": "pershing-90-lr94lyfn69"
+    },
+    {
+     "id": "pershing-90-dzbj4jj4a8"
+    },
+    {
+     "id": "pershing-90-tis0z6ge6s"
+    },
+    {
+     "id": "pershing-90-dmwg1k45aj"
+    },
+    {
+     "id": "pershing-90-1vz22raref"
+    },
+    {
+     "id": "pershing-90-gzfba2zez6"
+    },
+    {
+     "id": "pershing-90-8g6hz8i2tg"
+    },
+    {
+     "id": "pershing-90-xmlc1aka13"
+    },
+    {
+     "id": "pershing-90-6e9dsetsd8"
+    },
+    {
+     "id": "pershing-90-9rpkqg5q7l"
+    },
+    {
+     "id": "pershing-90-ldyesh8va6"
+    },
+    {
+     "id": "pershing-90-ztzrpupy5q"
+    },
+    {
+     "id": "pershing-90-fdbnm9zssj"
+    },
+    {
+     "id": "pershing-90-mk4k9rm2qb"
+    },
+    {
+     "id": "pershing-90-nyad7mvkxg"
+    },
+    {
+     "id": "pershing-90-ak1p2q4xfu"
+    },
+    {
+     "id": "pershing-90-os6q76nogb"
+    },
+    {
+     "id": "pershing-90-9sigslw6ri"
+    },
+    {
+     "id": "pershing-90-1v803ql5pn"
+    },
+    {
+     "id": "pershing-90-v8z5cktymg"
+    },
+    {
+     "id": "pershing-90-ffdtt3b3u2"
+    },
+    {
+     "id": "pershing-90-24m3okkgzx"
+    },
+    {
+     "id": "pershing-90-2yjpwwqg83"
+    },
+    {
+     "id": "pershing-90-bsknttdclc"
+    },
+    {
+     "id": "pershing-90-6fp7x1zz9s"
+    },
+    {
+     "id": "pershing-90-tpeeaczsvz"
+    },
+    {
+     "id": "pershing-90-g8ng3080uo"
+    },
+    {
+     "id": "pershing-90-y02097tlam"
+    },
+    {
+     "id": "pershing-90-1r9n4cvvaj"
+    },
+    {
+     "id": "pershing-90-aj1ts2i9nt"
+    },
+    {
+     "id": "pershing-90-b53aa6c8wt"
+    },
+    {
+     "id": "pershing-90-k8thooapsy"
+    },
+    {
+     "id": "pershing-90-w2cse0v79w"
+    },
+    {
+     "id": "pershing-90-lpuyq5z7yc"
+    },
+    {
+     "id": "pershing-90-u0vwkwnxu3"
+    },
+    {
+     "id": "pershing-90-3hezb5e0jp"
+    },
+    {
+     "id": "pershing-90-wq3spzj5rj"
+    }
+   ],
+   "feat": "pershing-90-lr94lyfn69",
+   "card": "pershing-90-lr94lyfn69",
+   "home": true,
+   "visible": true
   }
  ]
 };
