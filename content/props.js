@@ -4773,6 +4773,157 @@ window.SITE_PROPS={
    "visible": true
   },
   {
+   "id": "villa-brisa",
+   "name": "VILLA BRISA",
+   "type": "Villa",
+   "zone": "Hibiscus Island",
+   "area": "Miami",
+   "beds": 5,
+   "baths": 5.5,
+   "guests": 10,
+   "extra": [
+    {
+     "v": "5,250",
+     "l": {
+      "es": "ft² interiores",
+      "en": "Interior sq ft",
+      "pt": "ft² internos"
+     }
+    },
+    {
+     "v": "12,500",
+     "l": {
+      "es": "ft² de terreno",
+      "en": "Lot sq ft",
+      "pt": "ft² de terreno"
+     }
+    }
+   ],
+   "ops": [
+    "alquiler"
+   ],
+   "tags": [
+    {
+     "es": "Piscina",
+     "en": "Pool",
+     "pt": "Piscina"
+    },
+    {
+     "es": "Frente al agua",
+     "en": "Waterfront",
+     "pt": "Frente para a água"
+    },
+    {
+     "es": "Muelle privado",
+     "en": "Private dock",
+     "pt": "Píer privativo"
+    },
+    {
+     "es": "Propiedad cerrada",
+     "en": "Gated",
+     "pt": "Propriedade fechada"
+    }
+   ],
+   "short": {
+    "es": "en una isla privada, frente a la bahía",
+    "en": "on a private island, bayfront",
+    "pt": "em uma ilha privativa, de frente para a baía"
+   },
+   "lead": {
+    "es": "Una casa contemporánea a estrenar en Hibiscus Island, con dos piscinas infinitas y vistas de la ciudad al mar.",
+    "en": "A brand-new contemporary home on Hibiscus Island, with two infinity pools and views from the city to the ocean.",
+    "pt": "Uma casa contemporânea nova em Hibiscus Island, com duas piscinas de borda infinita e vista da cidade ao mar."
+   },
+   "desc": {
+    "es": "Villa Brisa está en Hibiscus Island, una isla privada con acceso controlado en plena bahía de Biscayne, entre Miami Beach y Downtown. Tiene 18 metros de frente al agua y vistas abiertas que van del skyline de la ciudad al océano. Adentro, techos altos, roble macizo y paredes de vidrio de piso a techo hacen que interior y exterior sean uno solo, con luz natural todo el día. La cocina de chef, con una gran isla y equipamiento Miele, es el centro de la casa. Afuera, dos piscinas infinitas, parrilla, livings y comedor al aire libre, y un muelle sobre la bahía. Total privacidad, a minutos de los mejores restaurantes, compras y vida nocturna de Miami.",
+    "en": "Villa Brisa sits on Hibiscus Island, a private, guard-gated island in the middle of Biscayne Bay, between Miami Beach and Downtown. It has 60 feet of water frontage and sweeping views that stretch from the city skyline to the ocean. Inside, soaring ceilings, solid oak and floor-to-ceiling glass blur the line between indoors and out, with natural light all day long. The chef’s kitchen — with a generous island and Miele appliances — is the heart of the home. Outside: two infinity pools, a grill, outdoor lounges and dining, and a dock on the bay. Complete privacy, minutes from Miami’s best restaurants, shopping and nightlife.",
+    "pt": "Villa Brisa fica em Hibiscus Island, uma ilha privativa com acesso controlado no meio da baía de Biscayne, entre Miami Beach e Downtown. São 18 metros de frente para a água e uma vista aberta que vai do skyline da cidade ao oceano. Por dentro, pé-direito alto, carvalho maciço e paredes de vidro do piso ao teto integram interior e exterior, com luz natural o dia todo. A cozinha de chef, com uma grande ilha e eletrodomésticos Miele, é o coração da casa. Do lado de fora, duas piscinas de borda infinita, churrasqueira, salas de estar e de jantar ao ar livre e um píer na baía. Privacidade total, a minutos dos melhores restaurantes, lojas e vida noturna de Miami."
+   },
+   "amen": {
+    "es": [
+     "Isla privada con acceso controlado",
+     "18 m de frente a la bahía",
+     "Muelle",
+     "2 piscinas infinitas",
+     "Parrilla",
+     "Living y comedor exterior",
+     "Cocina de chef con Miele",
+     "Toilette"
+    ],
+    "en": [
+     "Private, guard-gated island",
+     "60 ft of bay frontage",
+     "Dock",
+     "2 infinity pools",
+     "Grill",
+     "Outdoor lounge and dining",
+     "Chef’s kitchen with Miele",
+     "Powder room"
+    ],
+    "pt": [
+     "Ilha privativa com acesso controlado",
+     "18 m de frente para a baía",
+     "Píer",
+     "2 piscinas de borda infinita",
+     "Churrasqueira",
+     "Sala de estar e de jantar externas",
+     "Cozinha de chef com Miele",
+     "Lavabo"
+    ]
+   },
+   "photos": [
+    {
+     "id": "villa-brisa-i78yfvpbri"
+    },
+    {
+     "id": "villa-brisa-qftvc6aq87"
+    },
+    {
+     "id": "villa-brisa-7ro4d5r4us"
+    },
+    {
+     "id": "villa-brisa-hli1ndzezk"
+    },
+    {
+     "id": "villa-brisa-wtrmqanvdx"
+    },
+    {
+     "id": "villa-brisa-1j2aeyzrcr"
+    },
+    {
+     "id": "villa-brisa-r1sctvt2ep"
+    },
+    {
+     "id": "villa-brisa-46wzplvrd4"
+    },
+    {
+     "id": "villa-brisa-9i5cachrmv"
+    },
+    {
+     "id": "villa-brisa-jewyde64to"
+    },
+    {
+     "id": "villa-brisa-pkz4q6793l"
+    },
+    {
+     "id": "villa-brisa-uc10zr5i4h"
+    },
+    {
+     "id": "villa-brisa-y6twerkwy5"
+    },
+    {
+     "id": "villa-brisa-drqhq27moo"
+    },
+    {
+     "id": "villa-brisa-88tozlb38d"
+    }
+   ],
+   "feat": "villa-brisa-i78yfvpbri",
+   "card": "villa-brisa-i78yfvpbri",
+   "home": true,
+   "visible": true
+  },
+  {
    "id": "villa-prueba",
    "name": "VILLA PRUEBA",
    "type": "Villa",
