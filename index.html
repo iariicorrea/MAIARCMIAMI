@@ -757,6 +757,23 @@ section[hidden]{display:none!important}
 @media (max-width:899px){.coll-empty{grid-template-columns:1fr;gap:28px}.coll-empty .offcard{min-height:240px}#propiedades.is-empty .m2-more{display:none!important}}
 .coll-empty > div > b{font-family:var(--serif);font-weight:300;font-size:34px;line-height:1.1;color:var(--ink)}
 .coll-empty > div > span{font-size:var(--fs-text,17px);line-height:1.7;color:var(--muted)}
+
+/* Embarcaciones (yates) */
+#yates{scroll-margin-top:var(--navh,64px)}
+#yates .y-list{display:flex;flex-direction:column;gap:88px}
+#yates .featured{margin-bottom:0}
+#yates .featured .photo{aspect-ratio:3/2!important;height:auto!important;min-height:0!important}
+#yates .featured:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+#yates .featured:nth-child(even) .photo{order:2}
+#yates .y-incl{margin-top:30px}
+@media (max-width:899px){
+ #yates .y-list{gap:56px}
+ #yates .featured,#yates .featured:nth-child(even){grid-template-columns:minmax(0,1fr)!important;gap:22px}
+ #yates .featured:nth-child(even) .photo{order:0}
+ #yates .featured .photo{aspect-ratio:4/3!important}
+ #yates .feat-copy .name{font-size:40px}
+ #yates .coll-sub{display:block}
+}
 </style>
 
 <div id="page">
@@ -770,7 +787,7 @@ section[hidden]{display:none!important}
   <header class="nav wrap">
     <a class="logo" href="#top"><b>MAIARC</b><small>Miami</small></a>
     <nav class="menu" aria-label="Principal">
-      <a href="#todas">Propiedades</a><a href="#servicios">Concierge</a><a href="#nosotros">Nosotros</a><a href="#propietarios">Propietarios</a><a href="#consulta">Contacto</a>
+      <a href="#todas">Propiedades</a><a class="nav-y" href="#yates">Yates</a><a href="#servicios">Concierge</a><a href="#nosotros">Nosotros</a><a href="#propietarios">Propietarios</a><a href="#consulta">Contacto</a>
     </nav>
     <div class="nav-right">
       <div class="langs"><a href="#top">EN</a><a class="on" href="#top">ES</a><a href="#top">PT</a></div>
@@ -821,6 +838,14 @@ section[hidden]{display:none!important}
     </a>
   </div>
   <div class="all-cta"><a href="#todas">Ver todas las propiedades <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5"/></svg></a></div>
+</section>
+
+<!-- YATES -->
+<section class="sec wrap" id="yates" hidden style="background:var(--white)">
+  <div class="head">
+    <div><span class="eyebrow">Embarcaciones</span><h2 class="h2">Yates privados</h2><p class="coll-sub">Salidas privadas por la bahía de Biscayne, con capitán y tripulación a bordo. Disponibilidad y tarifas, en privado.</p></div>
+  </div>
+  <div class="y-list" id="y-list"></div>
 </section>
 
 <!-- SERVICIOS -->
@@ -971,7 +996,7 @@ section[hidden]{display:none!important}
 <footer class="wrap">
   <div class="foot">
     <div class="logo"><b>MAIARC</b><small>Miami</small></div>
-    <div class="fcol"><span class="eyebrow">Explorar</span><a href="#todas">Propiedades</a><a href="#servicios">Concierge</a><a href="#nosotros">Nosotros</a><a href="#propietarios">Propietarios</a><a href="#consulta">Contacto</a></div>
+    <div class="fcol"><span class="eyebrow">Explorar</span><a href="#todas">Propiedades</a><a class="nav-y" href="#yates">Yates</a><a href="#servicios">Concierge</a><a href="#nosotros">Nosotros</a><a href="#propietarios">Propietarios</a><a href="#consulta">Contacto</a></div>
     <div class="fcol"><span class="eyebrow">Zonas</span><a href="/zonas/miami-beach/">Miami Beach</a><a href="/zonas/brickell/">Brickell</a><a href="/zonas/coral-gables/">Coral Gables</a><a href="/zonas/key-biscayne/">Key Biscayne</a><a href="/zonas/fort-lauderdale/">Fort Lauderdale</a></div>
     <div class="fcol"><span class="eyebrow">Contacto</span><span>contact@maiarconcierge.com</span><a href="https://wa.me/14028160673" target="_blank" rel="noopener">+1 402 816 0673</a></div>
     <div class="fcol"><span class="eyebrow">Seguinos</span><a href="https://www.instagram.com/maiarc.conciergeagency" target="_blank" rel="noopener">Instagram</a><a href="https://www.maiarconcierge.com" target="_blank" rel="noopener">Otros destinos</a></div>
@@ -984,14 +1009,14 @@ section[hidden]{display:none!important}
   <header class="fnav wrap">
     <a class="logo" href="#top"><b>MAIARC</b><small>Miami</small></a>
     <nav class="menu" aria-label="Principal">
-      <a href="#todas">Propiedades</a><a href="#servicios">Concierge</a><a href="#nosotros">Nosotros</a><a href="#propietarios">Propietarios</a><a href="#consulta">Contacto</a>
+      <a href="#todas">Propiedades</a><a class="nav-y" href="#yates">Yates</a><a href="#servicios">Concierge</a><a href="#nosotros">Nosotros</a><a href="#propietarios">Propietarios</a><a href="#consulta">Contacto</a>
     </nav>
     <div class="nav-right">
       <div class="langs"><a href="#top" style="color:var(--muted)">EN</a><a class="on" href="#top" style="color:var(--ink);border-color:var(--ink)">ES</a><a href="#top" style="color:var(--muted)">PT</a></div>
     </div>
   </header>
   <div class="wrap">
-    <a class="back" href="#propiedades"><svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M22 6H2M7 1L2 6l5 5"/></svg>“The Collection”</a>
+    <a class="back" id="f-back" href="#propiedades"><svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M22 6H2M7 1L2 6l5 5"/></svg><span id="f-back-t">“The Collection”</span></a>
     <div class="gal">
       <div class="photo" id="g1" role="img"></div>
       <div class="photo" id="g2" role="img"></div>
@@ -1006,8 +1031,8 @@ section[hidden]{display:none!important}
         <div class="f-facts" id="f-facts"></div>
         <p id="f-lead" style="font-family:var(--serif);font-size:31.5px;line-height:1.4;color:var(--body);max-width:32ch"></p>
         <div class="f-cols">
-          <div><h3>La casa</h3><p class="lead" id="f-desc"></p></div>
-          <div><h3>Amenities</h3><ul class="amen" id="f-amen"></ul></div>
+          <div><h3 id="f-desc-h">La casa</h3><p class="lead" id="f-desc"></p></div>
+          <div><h3 id="f-amen-h">Amenities</h3><ul class="amen" id="f-amen"></ul><div class="y-incl" id="f-incl-w" hidden><h3>Incluido en la salida</h3><ul class="amen" id="f-incl"></ul></div></div>
         </div>
       </div>
       <aside class="book">
@@ -1042,7 +1067,7 @@ section[hidden]{display:none!important}
   <header class="fnav wrap">
     <a class="logo" href="#top"><b>MAIARC</b><small>Miami</small></a>
     <nav class="menu" aria-label="Principal">
-      <a href="#todas">Propiedades</a><a href="#servicios">Concierge</a><a href="#nosotros">Nosotros</a><a href="#propietarios">Propietarios</a><a href="#consulta">Contacto</a>
+      <a href="#todas">Propiedades</a><a class="nav-y" href="#yates">Yates</a><a href="#servicios">Concierge</a><a href="#nosotros">Nosotros</a><a href="#propietarios">Propietarios</a><a href="#consulta">Contacto</a>
     </nav>
     <div class="nav-right">
       <div class="langs"><a href="#top" style="color:var(--muted)">EN</a><a class="on" href="#top" style="color:var(--ink);border-color:var(--ink)">ES</a><a href="#top" style="color:var(--muted)">PT</a></div>
@@ -1108,7 +1133,7 @@ section[hidden]{display:none!important}
 })();
 const PROPS=(function(){const S=(window.SITE_PROPS&&window.SITE_PROPS.props)||[];const Q=window.__TRQ=window.__TRQ||[];
  const tr=o=>{if(o&&typeof o==='object'){if(o.es)Q.push([o.es,o.en,o.pt]);return o.es||'';}return o||'';};
- const R={};S.filter(p=>p&&p.id&&p.visible!==false).forEach(p=>{
+ const R={};S.filter(p=>p&&p.id&&p.visible!==false&&p.type!=='Yate').forEach(p=>{
   const facts=[];if(p.beds)facts.push([String(p.beds),'Dormitorios']);if(p.baths)facts.push([String(p.baths),'Baños']);if(p.guests)facts.push([String(p.guests),'Huéspedes']);
   (p.extra||[]).forEach(x=>{if(x&&x.v)facts.push([String(x.v),tr(x.l)]);});
   const sh=p.short||{};const mk=(b,g,t)=>[p.beds?p.beds+' '+b:'',p.guests?p.guests+' '+g:'',t||''].filter(Boolean).join(' · ');
@@ -1120,10 +1145,30 @@ const PROPS=(function(){const S=(window.SITE_PROPS&&window.SITE_PROPS.props)||[]
    season:'Tarifa',price:'A consultar',per:'Disponibilidad y tarifa, en privado',gph:p.guests?'Hasta '+p.guests:'¿Cuántos son?',
    sale:(p.ops||[]).includes('venta')?'También disponible para la venta. Consultanos en privado.':'',photos:ph,home:p.home!==false};});
  return R;})();
+const YACHTS=(function(){const S=(window.SITE_PROPS&&window.SITE_PROPS.props)||[];const Q=window.__TRQ=window.__TRQ||[];
+ const tr=o=>{if(o&&typeof o==='object'){if(o.es)Q.push([o.es,o.en,o.pt]);return o.es||'';}return o||'';};
+ Q.push(['Eslora','Length','Comprimento'],['Camarotes','Cabins','Cabines'],['Horas','Hours','Horas'],['El yate','The yacht','O iate'],['A bordo','On board','A bordo'],
+  ['Incluido en la salida','Included in your charter','Incluído no passeio'],['Salida privada','Private charter','Passeio privado'],['Tarifa a consultar','Rates on request','Tarifa sob consulta'],
+  ['Fecha de la salida','Charter date','Data do passeio'],['Yates','Yachts','Iates'],['Embarcaciones','Yachts','Embarcações'],['Yates privados','Private yachts','Iates privados'],
+  ['Salidas privadas por la bahía de Biscayne, con capitán y tripulación a bordo. Disponibilidad y tarifas, en privado.','Private charters across Biscayne Bay, with captain and crew on board. Availability and rates on request.','Passeios privados pela baía de Biscayne, com capitão e tripulação a bordo. Disponibilidade e tarifas sob consulta.']);
+ const R={};S.filter(p=>p&&p.id&&p.visible!==false&&p.type==='Yate').forEach(p=>{
+  const dur=String(p.dur||'').replace(/\s*(h|hs|horas?|hours?)\.?$/i,'').trim();
+  const facts=[];if(p.len)facts.push([p.len+' ft','Eslora']);if(p.guests)facts.push([String(p.guests),'Huéspedes']);if(p.beds)facts.push([String(p.beds),'Camarotes']);if(dur)facts.push([dur,'Horas']);
+  (p.extra||[]).forEach(x=>{if(x&&x.v)facts.push([String(x.v),tr(x.l)]);});
+  const sh=p.short||{};const mk=(g,t)=>[p.len?p.len+' ft':'',p.guests?p.guests+' '+g:'',t||''].filter(Boolean).join(' · ');
+  const meta=mk('huéspedes',sh.es);Q.push([meta,mk('guests',sh.en||sh.es),mk('hóspedes',sh.pt||sh.es)]);
+  const am=p.amen||{},sv=p.svc||{};(am.es||[]).forEach((x,k)=>Q.push([x,(am.en||[])[k],(am.pt||[])[k]]));(sv.es||[]).forEach((x,k)=>Q.push([x,(sv.en||[])[k],(sv.pt||[])[k]]));
+  const ph=(p.photos||[]).map(f=>[f.id,tr(f.alt)||p.name]);const first=ph[0]?ph[0][0]:'';
+  R[p.id]={yacht:true,name:p.name,type:'Yate',beds:0,guests:p.guests||null,ops:[],tags:(p.tags||[]).map(tr).filter(Boolean),
+   feat:p.feat||first,card:p.card||p.feat||first,meta,zone:(p.zone||'')+(p.area&&p.area!==p.zone?' · '+p.area:''),facts,lead:tr(p.lead),desc:tr(p.desc),amen:am.es||[],incl:sv.es||[],
+   season:'Salida privada',price:'A consultar',per:'Disponibilidad y tarifa, en privado',gph:p.guests?'Hasta '+p.guests:'¿Cuántos son?',sale:'',photos:ph,home:p.home!==false};});
+ return R;})();
 function bg(el,p){if(!p){el.style.backgroundImage='';return;}el.style.backgroundImage='url(img/'+p[0]+'.jpg)';el.setAttribute('aria-label',p[1]||'');}
-function render(id){const d=PROPS[id];const $=x=>document.getElementById(x);
+function render(id){const d=PROPS[id]||YACHTS[id];const $=x=>document.getElementById(x);const Y=!!d.yacht;
+ $('f-desc-h').textContent=Y?'El yate':'La casa';$('f-back').href=Y?'#yates':'#propiedades';$('f-back-t').textContent=Y?'Yates privados':'“The Collection”';$('f-amen-h').textContent=Y?'A bordo':'Amenities';$('f-incl-w').hidden=!(Y&&d.incl.length);
+ $('f-incl').replaceChildren(...(Y?d.incl:[]).map(a=>{const li=document.createElement('li');li.textContent=a;return li;}));$('v-fechas').placeholder=Y?'Fecha de la salida':'Llegada — Salida';
  $('f-name').textContent=d.name; $('f-wa').href='https://wa.me/14028160673?text='+encodeURIComponent('Hola MAIARC, me interesa '+d.name+' en Miami. ¿Me pasan disponibilidad?');$('f-ask').onclick=()=>{const L=window.__lang||'es',f=$('v-fechas').value.trim(),h=$('v-huespedes').value.trim();
-  const T={es:['Hola MAIARC, me interesa '+d.name+' en Miami.','Fechas','Huéspedes','¿Me pasan disponibilidad?'],en:['Hi MAIARC, I’m interested in '+d.name+' in Miami.','Dates','Guests','Could you share availability?'],pt:['Olá MAIARC, tenho interesse em '+d.name+' em Miami.','Datas','Hóspedes','Podem me passar a disponibilidade?']}[L]||[];
+  const T=(Y?{es:['Hola MAIARC, me interesa una salida en el yate '+d.name+' en Miami.','Fecha','Huéspedes','¿Me pasan disponibilidad?'],en:['Hi MAIARC, I’m interested in a charter on the '+d.name+' in Miami.','Date','Guests','Could you share availability?'],pt:['Olá MAIARC, tenho interesse em um passeio no iate '+d.name+' em Miami.','Data','Hóspedes','Podem me passar a disponibilidade?']}:{es:['Hola MAIARC, me interesa '+d.name+' en Miami.','Fechas','Huéspedes','¿Me pasan disponibilidad?'],en:['Hi MAIARC, I’m interested in '+d.name+' in Miami.','Dates','Guests','Could you share availability?'],pt:['Olá MAIARC, tenho interesse em '+d.name+' em Miami.','Datas','Hóspedes','Podem me passar a disponibilidade?']})[L]||[];
   let m=T[0];if(f)m+='\n'+T[1]+': '+f;if(h)m+='\n'+T[2]+': '+h;m+='\n'+T[3];
   $('f-ask').href='https://wa.me/14028160673?text='+encodeURIComponent(m);};$('f-zone').textContent=d.zone;$('f-lead').textContent=d.lead;$('f-desc').textContent=d.desc;
  $('f-season').textContent=d.season;$('f-price').textContent=d.price;$('f-per').textContent=d.per;$('f-sale').textContent=d.sale;$('v-huespedes').placeholder=d.gph||'¿Cuántos son?';
@@ -1132,7 +1177,7 @@ function render(id){const d=PROPS[id];const $=x=>document.getElementById(x);
  const P0=d.photos;bg($('g1'),P0[0]);bg($('g2'),P0[1]||P0[0]);bg($('g3'),P0[2]||P0[1]||P0[0]);window.__gal=P0;$('g1').dataset.gi=0;$('g2').dataset.gi=P0[1]?1:0;$('g3').dataset.gi=0;$('g-count').textContent='Ver las '+d.photos.length+' fotos';
  const items=d.photos.slice(1),nw=(3-items.length%3)%3;$('f-grid').replaceChildren(...items.map((p,i)=>{const x=document.createElement('div');x.className='photo'+((nw>=1&&i===0)||(nw===2&&i===items.length-1)?' wide':'');x.setAttribute('role','img');x.dataset.gi=i+1;bg(x,p);return x;}));
 }
-function route(){const id=location.hash.slice(1)||window.__ROUTE||'';const f=!!PROPS[id],l=id==='todas';document.getElementById('ficha').hidden=!f;document.getElementById('todas').hidden=!l;document.getElementById('home').hidden=f||l;
+function route(){const id=location.hash.slice(1)||window.__ROUTE||'';const f=!!(PROPS[id]||YACHTS[id]),l=id==='todas';document.getElementById('ficha').hidden=!f;document.getElementById('todas').hidden=!l;document.getElementById('home').hidden=f||l;
  if(l){window.renderAll&&renderAll();scrollTo(0,0);}else if(f){render(id);scrollTo(0,0);}else{const t=id&&document.getElementById(id);if(t)requestAnimationFrame(()=>t.scrollIntoView());}}
 (function(){
  const g=id=>document.getElementById(id);const tagsOn=new Set();let built=false;
@@ -1347,7 +1392,7 @@ fit();addEventListener('resize',fit);
  const menu=document.createElement('div');menu.className='m-menu';menu.id='m-menu';menu.setAttribute('aria-hidden','true');
  const waHref=document.querySelector('.wa-float').getAttribute('href');
  menu.innerHTML='<div class="m-top"><a class="logo" href="#top"><b>MAIARC</b><small>Miami</small></a><button type="button" class="m-close" aria-label="Cerrar menú"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 2l16 16M18 2L2 18"/></svg></button></div>'+
-  '<nav class="m-links" aria-label="Menú"><a href="#todas">Propiedades</a><a href="#servicios">Concierge</a><a href="#nosotros">Nosotros</a><a href="#propietarios">Propietarios</a><a href="#consulta">Contacto</a></nav>'+
+  '<nav class="m-links" aria-label="Menú"><a href="#todas">Propiedades</a><a class="nav-y" href="#yates">Yates</a><a href="#servicios">Concierge</a><a href="#nosotros">Nosotros</a><a href="#propietarios">Propietarios</a><a href="#consulta">Contacto</a></nav>'+
   '<div class="m-langs"><a href="#top">EN</a><a class="on" href="#top">ES</a><a href="#top">PT</a></div>'+
   '<a class="btn solid m-wa" target="_blank" rel="noopener" href="'+waHref+'">Escribinos por WhatsApp</a>';
  document.body.append(menu);
@@ -1462,6 +1507,19 @@ fit();addEventListener('resize',fit);
  if(eb)eb.textContent='Concierge y propiedades en';if(t)t.textContent=Z.h1.es;if(sub)sub.textContent=Z.intro.es;
  if(Z.pick)window.__zonePick=Z.pick;
  const back=document.querySelector('#todas .back');if(back)back.setAttribute('href','/');
+})();
+(function(){ /* embarcaciones en la home */
+ const ids=Object.keys(YACHTS).filter(id=>YACHTS[id].home);const g=id=>document.getElementById(id);
+ if(!ids.length){document.querySelectorAll('.nav-y').forEach(a=>a.remove());document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.nav-y').forEach(a=>a.remove()));return;}
+ g('yates').hidden=false;
+ document.querySelectorAll('.f-serv-row a').forEach(a=>{if(/Yates/.test(a.textContent))a.href='#yates';});
+ const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;};
+ g('y-list').replaceChildren(...ids.map(id=>{const d=YACHTS[id];const a=el('a','featured');a.href='/yates/'+id+'/';
+  const ph=el('div','photo');ph.setAttribute('role','img');ph.setAttribute('aria-label',d.name);ph.style.backgroundImage='url(img/'+d.feat+'.jpg)';
+  const c=el('div','feat-copy');const f=el('div','facts');f.replaceChildren(...d.facts.slice(0,3).map(([v,l])=>{const x=el('div');x.append(el('b',null,v),el('span',null,l));return x;}));
+  const foot=el('div','feat-foot');foot.append(el('span',null,'Tarifa a consultar'),el('span','link','Descubrir'));
+  const zn=el('span','eyebrow',d.zone.split(' · ')[0]);zn.style.letterSpacing='.32em';
+  c.append(zn,el('span','name',d.name),el('p','lead',d.lead),f,foot);a.append(ph,c);return a;}));
 })();
 (function(){ /* menú fijo al bajar */
  const nav=document.querySelector('#home .nav'),hero=document.querySelector('#home .hero'),sp=document.querySelector('#home .nav-spacer');if(!nav||!hero)return;

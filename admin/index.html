@@ -186,6 +186,7 @@ body.noselect{user-select:none;-webkit-user-select:none;cursor:grabbing}
       <p class="sub">Todo lo que cambies acá se ve en la web cuando tocás <b>Publicar cambios</b>. Tarda 1–2 minutos en aparecer.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px">
         <button class="btn sea" type="button" id="add">+ Nueva propiedad</button>
+        <button class="btn line" type="button" id="add-y">+ Nuevo yate</button>
       </div>
       <div class="list" id="list"></div>
       <p class="hint" style="margin-top:18px">Las flechas ordenan las propiedades. Las marcadas <b>En portada</b> rotan en la sección “The Collection” de la página principal, en ese orden.</p>
@@ -201,16 +202,20 @@ body.noselect{user-select:none;-webkit-user-select:none;cursor:grabbing}
         <div class="card-h"><h2>Datos principales</h2></div>
         <div class="grid g2">
           <label class="f">Nombre *<input id="e-name" required></label>
-          <label class="f">Tipo<select id="e-type"><option>Casa</option><option>Departamento</option><option>Penthouse</option><option>Villa</option><option>Terreno</option><option>Otro</option></select></label>
+          <label class="f">Tipo<select id="e-type"><option>Casa</option><option>Departamento</option><option>Penthouse</option><option>Villa</option><option>Terreno</option><option>Yate</option><option>Otro</option></select></label>
           <label class="f">Zona o barrio *<input id="e-zone" list="zones" placeholder="Ej.: Mar Chiquita"><span class="hint">Aparece en los filtros. Si es una zona nueva, se agrega sola.</span></label>
           <label class="f">Referencia<input id="e-area" placeholder="Miami"></label>
         </div>
         <label class="f" style="margin-top:16px">Nombre real (interno, opcional)<input id="e-real" placeholder="Ej.: el nombre original de la casa o del complejo"><span class="hint">Nunca se publica: no aparece en la web ni en el PDF. Si lo escribís por error en algún texto, el panel te avisa.</span></label>
         <datalist id="zones"></datalist>
         <div class="grid g3" style="margin-top:16px">
-          <label class="f">Dormitorios<input id="e-beds" type="number" min="0" inputmode="numeric"></label>
+          <label class="f"><span id="l-beds">Dormitorios</span><input id="e-beds" type="number" min="0" inputmode="numeric"></label>
           <label class="f">Baños<input id="e-baths" type="number" min="0" inputmode="numeric"></label>
           <label class="f">Huéspedes<input id="e-guests" type="number" min="0" inputmode="numeric"></label>
+        </div>
+        <div class="grid g2" id="yacht-f" hidden style="margin-top:16px">
+          <label class="f">Eslora (pies)<input id="e-len" type="number" min="0" inputmode="numeric" placeholder="Ej.: 90"></label>
+          <label class="f">Duración de las salidas (horas)<input id="e-dur" placeholder="Ej.: 4 · 6"><span class="hint">Solo las horas, sin precios. Se ve como “4 · 6 horas”.</span></label>
         </div>
         <div style="margin-top:18px">
           <div class="hint" style="margin-bottom:8px">Operación</div>
@@ -294,7 +299,7 @@ body.noselect{user-select:none;-webkit-user-select:none;cursor:grabbing}
         <div class="card-h"><h2>Visibilidad</h2></div>
         <div class="checks">
           <label><input type="checkbox" id="e-visible">Visible en la web</label>
-          <label><input type="checkbox" id="e-home">En la portada (The Collection)</label>
+          <label><input type="checkbox" id="e-home"><span id="l-home">En la portada (The Collection)</span></label>
         </div>
       </div>
 
@@ -375,7 +380,7 @@ function renderList(){
     const ops=(p.ops||[]).map(o=>'<span class="badge">'+(o==='venta'?'Venta':'Alquiler')+'</span>').join('');
     r.innerHTML='<div class="th" style="'+(th?'background-image:url('+imgUrl(th)+')':'')+'"></div>'+
       '<div><div class="nm">'+esc(p.name)+'</div><div class="zn">'+esc([p.zone,p.area].filter(Boolean).join(' · '))+'</div>'+
-      '<div class="badges">'+ops+(p.home!==false?'<span class="badge home">En portada</span>':'')+(p.visible===false?'<span class="badge off">Oculta</span>':'')+'</div></div>'+
+      '<div class="badges">'+(isYacht(p)?'<span class="badge">Yate</span>':ops)+(p.home!==false?'<span class="badge home">En portada</span>':'')+(p.visible===false?'<span class="badge off">Oculta</span>':'')+'</div></div>'+
       '<div class="act"><div class="ord"><button type="button" aria-label="Subir" '+(i===0?'disabled':'')+'>▲</button><button type="button" aria-label="Bajar" '+(i===data.props.length-1?'disabled':'')+'>▼</button></div><button class="btn line small" type="button">Editar</button></div>';
     const [up,down]=r.querySelectorAll('.ord button');
     up.onclick=()=>{move(i,-1);};down.onclick=()=>{move(i,1);};
@@ -384,12 +389,17 @@ function renderList(){
     L.append(r);});
 }
 function move(i,d){const a=data.props;const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];renderList();updateBar();}
-$('add').onclick=()=>{
-  const name=(prompt('Nombre de la nueva propiedad:')||'').trim();if(!name)return;
+function addNew(yacht){
+  const name=(prompt(yacht?'Nombre del yate (ej.: Pershing 90):':'Nombre de la nueva propiedad:')||'').trim();if(!name)return;
   let id=slug(name),n=2;while(data.props.some(p=>p.id===id))id=slug(name)+'-'+n++;
-  data.props.push({id,name,type:'Casa',zone:'',area:'Miami',beds:null,baths:null,guests:null,extra:[],ops:['alquiler'],tags:[],short:{es:'',en:'',pt:''},lead:{es:'',en:'',pt:''},desc:{es:'',en:'',pt:''},amen:{es:[],en:[],pt:[]},svc:{es:[],en:[],pt:[]},photos:[],feat:'',card:'',home:true,visible:true});
+  data.props.push({id,name,type:yacht?'Yate':'Casa',len:null,dur:'',zone:'',area:'Miami',beds:null,baths:null,guests:null,extra:[],ops:['alquiler'],tags:[],short:{es:'',en:'',pt:''},lead:{es:'',en:'',pt:''},desc:{es:'',en:'',pt:''},amen:{es:[],en:[],pt:[]},svc:{es:[],en:[],pt:[]},photos:[],feat:'',card:'',home:true,visible:true});
   updateBar();edit(id);
-};
+}
+$('add').onclick=()=>addNew(false);$('add-y').onclick=()=>addNew(true);
+const isYacht=p=>!!p&&p.type==='Yate';
+// Yates: mismos campos que una casa, con eslora y horas; dormitorios = camarotes; sin precios.
+function yachtUI(){const p=cur(),Y=isYacht(p);$('yacht-f').hidden=!Y;$('l-beds').textContent=Y?'Camarotes':'Dormitorios';
+  $('l-home').textContent=Y?'En la portada (Embarcaciones)':'En la portada (The Collection)';$('e-zone').placeholder=Y?'Ej.: Miami':'Ej.: Mar Chiquita';}
 
 // ---------- Edición ----------
 function cur(){return data.props.find(p=>p.id===editing);}
@@ -403,11 +413,14 @@ function fillEdit(){const p=cur();if(!p)return showList();
   $('e-rent').checked=(p.ops||[]).includes('alquiler');$('e-sale').checked=(p.ops||[]).includes('venta');
   $('e-visible').checked=p.visible!==false;$('e-home').checked=p.home!==false;
   $('e-real').value=(priv[p.id]&&priv[p.id].real)||'';
+  $('e-len').value=p.len??'';$('e-dur').value=p.dur||'';yachtUI();buildTx();
   fillLang();renderExtras();renderPhotos();refreshPdf();}
 function num(v){const n=parseInt(v,10);return isNaN(n)?null:n;}
 function bind(id,fn){$(id).addEventListener('input',()=>{const p=cur();if(p){fn(p,$(id));updateBar();}});$(id).addEventListener('change',()=>{const p=cur();if(p){fn(p,$(id));updateBar();}});}
 bind('e-name',(p,e)=>{p.name=e.value;$('e-title').textContent=e.value||'Propiedad';});
-bind('e-type',(p,e)=>p.type=e.value);
+bind('e-type',(p,e)=>{const was=isYacht(p);p.type=e.value;if(was!==isYacht(p)){yachtUI();buildTx();fillLang();refreshPdfSoon&&refreshPdfSoon();}});
+bind('e-len',(p,e)=>p.len=num(e.value));
+bind('e-dur',(p,e)=>p.dur=e.value.trim());
 bind('e-zone',(p,e)=>p.zone=e.value.trim());
 bind('e-area',(p,e)=>p.area=e.value.trim());
 bind('e-beds',(p,e)=>p.beds=num(e.value));
@@ -440,9 +453,17 @@ function setML(p,k,l,v){
     else{lines.forEach((x,i)=>{if(p.tags[i])p.tags[i][l]=x.trim();});}}
   else if(k==='amen'||k==='svc'){p[k]=p[k]||{es:[],en:[],pt:[]};p[k][l]=cleanList(v);}
   else{p[k]=p[k]||{es:'',en:'',pt:''};p[k][l]=v;}}
+const FIELDS_Y={
+  short:{hint:'Se ve como “90 ft · 13 huéspedes · <i>con jacuzzi en cubierta</i>”. Solo web.',ph:'Ej.: con jacuzzi en cubierta'},
+  lead:{ph:'Una o dos líneas que presenten el yate.'},
+  svc:{lab:'Incluido en la salida',pdfOnly:0,pdf:1,ph:'Ej.:\nCapitán y tripulación\nCombustible (bahía de Miami)\nHielo y agua',hint:'Uno por línea. Se ve en la web y en el PDF. Sin precios.'},
+  amen:{lab:'A bordo',ph:'Ej.:\nJacuzzi\nAire acondicionado\nColchoneta flotante',hint:'Una por línea. Se ven en la web y en el PDF. Los extras a pedido (DJ, chef…) también van acá.'},
+  tags:{hint:'Una por línea. Solo web.'},
+};
 function buildTx(){const T=$('tx');T.innerHTML='';
   const langs=tmode==='pt'?['pt']:['es','en'];
-  FIELDS.forEach(f=>{const w=document.createElement('div');w.className='tx-field';
+  const Y=isYacht(cur());
+  FIELDS.map(f=>Y&&FIELDS_Y[f.k]?{...f,...FIELDS_Y[f.k]}:f).forEach(f=>{const w=document.createElement('div');w.className='tx-field';
     w.innerHTML='<div class="lab">'+f.lab+(f.pdfOnly?'<span class="pdfonly">SOLO PDF</span>':f.pdf?'<span class="pdfonly">WEB + PDF</span>':'')+'</div>';
     const pair=document.createElement('div');pair.className=langs.length>1?'pair':'';
     langs.forEach(l=>{const box=document.createElement('div');
@@ -622,7 +643,7 @@ function leaks(p){const real=(priv[p.id]&&priv[p.id].real)||'';if(!real.trim())r
 function hasAmen(p){return ['svc','amen'].some(k=>((p[k]||{}).es||[]).length||((p[k]||{}).en||[]).length);}
 function pdfLocation(p){const z=(p.zone||'').trim(),a=(p.area||PDF_AREA).trim();return !z?a:(!a||norm(z).includes(norm(a)))?z:z+', '+a;}
 const PDF_AREA='Miami';
-function pdfProp(p){return {name:p.name,location:pdfLocation(p),beds:p.beds,baths:p.baths,guests:p.guests,
+function pdfProp(p){return {name:p.name,location:pdfLocation(p),beds:p.beds,baths:p.baths,guests:p.guests,yacht:isYacht(p),len:p.len||null,dur:p.dur||'',
   desc:{es:(p.desc||{}).es||'',en:(p.desc||{}).en||''},svc:{es:(p.svc||{}).es||[],en:(p.svc||{}).en||[]},amen:{es:(p.amen||{}).es||[],en:(p.amen||{}).en||[]},
   photos:(p.photos||[]).map(f=>()=>photoForPdf(f.id))};}
 function pdfHash(p){const x=pdfProp(p);delete x.photos;return JSON.stringify([x,(p.photos||[]).map(f=>f.id)]);}
@@ -631,7 +652,7 @@ async function pdfCheck(p){const out=[];const add=(st,t)=>out.push({st,t});
   const d=k=>(((p.desc||{})[k])||'').trim();
   add(d('es')?'ok':'bad','Descripción en español'+(d('es')?'':' — falta'));
   add(d('en')?'ok':'bad','Descripción en inglés'+(d('en')?'':' — falta'));
-  ['svc','amen'].forEach(k=>{const es=((p[k]||{}).es||[]).length,en=((p[k]||{}).en||[]).length,nm=k==='svc'?'Servicios incluidos':'Amenidades';
+  ['svc','amen'].forEach(k=>{const es=((p[k]||{}).es||[]).length,en=((p[k]||{}).en||[]).length,nm=k==='svc'?(isYacht(p)?'Incluido en la salida':'Servicios incluidos'):(isYacht(p)?'A bordo':'Amenidades');
     if(!es&&!en)return;if(!es||!en)add('bad',nm+': '+(es?'falta el inglés':'falta el español'));
     else if(es!==en)add('warn',nm+': '+es+' ítems en español y '+en+' en inglés. Revisá que coincidan.');else add('ok',nm+' en español e inglés ('+es+')');});
   if(!hasAmen(p))add('warn','Sin servicios ni amenidades: la foto 5 sale a pantalla completa.');

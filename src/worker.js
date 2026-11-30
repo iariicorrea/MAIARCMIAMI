@@ -19,7 +19,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (url.pathname === '/sitemap.xml') return sitemap(env, req);
-    if (/^\/(casas|zonas)\//.test(url.pathname)) return seoPage(env, req, url);
+    if (/^\/(casas|zonas|yates)\//.test(url.pathname)) return seoPage(env, req, url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
     try {
       return await api(req, env, url);
@@ -392,15 +392,36 @@ const escH = (t) => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/<
 const L = (o) => (o && typeof o === 'object' ? o.en || o.es || '' : o || ''); // Miami: Google en inglés
 
 async function seoPage(env, req, url) {
-  const m = url.pathname.match(/^\/(casas|zonas)\/([a-z0-9-]+)\/?$/);
+  const m = url.pathname.match(/^\/(casas|zonas|yates)\/([a-z0-9-]+)\/?$/);
   if (!m) return Response.redirect(SITE + '/', 302);
   if (!url.pathname.endsWith('/')) return Response.redirect(url.origin + url.pathname + '/' + url.search, 301);
   const [, kind, id] = m;
   const props = await loadProps(env, req);
   let seo;
-  if (kind === 'casas') {
+  const yacht = (p) => p && p.type === 'Yate';
+  if (kind === 'casas' || kind === 'yates') {
     const p = props.find((x) => x.id === id);
-    if (!p) return Response.redirect(SITE + '/#todas', 302);
+    if (!p) return Response.redirect(SITE + (kind === 'yates' ? '/#yates' : '/#todas'), 302);
+    if (yacht(p) !== (kind === 'yates')) return Response.redirect(`${SITE}/${yacht(p) ? 'yates' : 'casas'}/${p.id}/`, 301);
+  }
+  if (kind === 'yates') {
+    const p = props.find((x) => x.id === id);
+    const img = p.feat || p.card || (p.photos && p.photos[0] && p.photos[0].id) || '';
+    const facts = [p.len ? p.len + '-ft yacht' : '', p.guests ? 'up to ' + p.guests + ' guests' : ''].filter(Boolean).join(', ');
+    seo = {
+      route: p.id,
+      title: `${p.name} · Private yacht charter in Miami | MAIARC`,
+      desc: `${L(p.lead)} ${facts ? facts.charAt(0).toUpperCase() + facts.slice(1) + ', with captain and crew.' : ''} Private yacht charter in Miami by MAIARC.`.replace(/\s+/g, ' ').trim().slice(0, 300),
+      canonical: `${SITE}/yates/${p.id}/`,
+      image: img ? `${SITE}/img/${img}.jpg` : `${SITE}/share.jpg`,
+      ld: {
+        '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Private yacht charter', name: p.name,
+        description: L(p.desc) || L(p.lead), url: `${SITE}/yates/${p.id}/`, image: (p.photos || []).slice(0, 6).map((f) => `${SITE}/img/${f.id}.jpg`),
+        areaServed: { '@type': 'City', name: 'Miami' }, provider: { '@id': SITE + '/#maiarc' },
+      },
+    };
+  } else if (kind === 'casas') {
+    const p = props.find((x) => x.id === id);
     const where = [p.zone, p.area].filter(Boolean).join(', ');
     const ops = (p.ops || []).includes('venta') && (p.ops || []).includes('alquiler') ? 'For rent and sale' : (p.ops || []).includes('venta') ? 'For sale' : 'Luxury rental';
     const facts = [p.beds ? p.beds + ' bedrooms' : '', p.guests ? p.guests + ' guests' : ''].filter(Boolean).join(', ');
@@ -425,8 +446,9 @@ async function seoPage(env, req, url) {
   } else {
     const z = ZONAS.find((x) => x.id === id);
     if (!z) return Response.redirect(SITE + '/#todas', 302);
-    const has = props.some((p) => z.match.includes(p.zone));
-    const pick = (props.find((p) => p.zone === z.name) || props.find((p) => z.match.includes(p.zone)) || {}).zone || '';
+    const houses = props.filter((p) => !yacht(p));
+    const has = houses.some((p) => z.match.includes(p.zone));
+    const pick = (houses.find((p) => p.zone === z.name) || houses.find((p) => z.match.includes(p.zone)) || {}).zone || '';
     seo = {
       route: 'todas', zone: { id: z.id, name: z.name, h1: z.h1, intro: z.intro, pick, has, match: z.match },
       title: z.title.en, desc: z.intro.en.slice(0, 300), canonical: `${SITE}/zonas/${z.id}/`, image: `${SITE}/share.jpg`,
@@ -452,7 +474,7 @@ async function seoPage(env, req, url) {
 
 async function sitemap(env, req) {
   const props = await loadProps(env, req);
-  const urls = [SITE + '/', ...ZONAS.map((z) => `${SITE}/zonas/${z.id}/`), ...props.map((p) => `${SITE}/casas/${p.id}/`), SITE + '/privacidad/'];
+  const urls = [SITE + '/', ...ZONAS.map((z) => `${SITE}/zonas/${z.id}/`), ...props.map((p) => `${SITE}/${p.type === 'Yate' ? 'yates' : 'casas'}/${p.id}/`), SITE + '/privacidad/'];
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n') + '\n</urlset>\n';
   return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=600' } });
 }

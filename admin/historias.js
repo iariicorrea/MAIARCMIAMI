@@ -68,12 +68,17 @@
   function defaults(p, lang) {
     const zone = (p.zone || p.area || H_.area || '').trim();
     const beds = p.beds;
-    const bedTxt = beds ? (lang === 'en' ? beds + (beds == 1 ? ' bedroom' : ' bedrooms') : beds + (beds == 1 ? ' dormitorio' : ' dormitorios')) : '';
+    const yacht = p.type === 'Yate';
+    const bedTxt = yacht
+      ? [p.len ? p.len + ' ft' : '', p.guests ? (lang === 'en' ? p.guests + ' guests' : p.guests + ' huéspedes') : ''].filter(Boolean).join(' · ')
+      : beds ? (lang === 'en' ? beds + (beds == 1 ? ' bedroom' : ' bedrooms') : beds + (beds == 1 ? ' dormitorio' : ' dormitorios')) : '';
     return {
       name: p.name || '',
       line: [bedTxt, zone].filter(Boolean).join(' | '),
       zone: zone.toUpperCase(),
-      phrase: lang === 'en'
+      phrase: yacht
+        ? (lang === 'en' ? 'Private yacht charters\nin ' + zone : 'Salidas privadas en yate\nen ' + zone)
+        : lang === 'en'
         ? 'Discover our portfolio of villas\nin ' + zone + ' for this season'
         : 'Descubra nuestra colección de villas\nen ' + zone + ' para esta temporada',
     };
@@ -340,7 +345,7 @@
     if (!prop || prop.id !== p.id) { st = load(p); $('hs-status').textContent = ''; }
     prop = p;
     // Si cambian fotos, nombre, zona o dormitorios, se vuelve a dibujar.
-    const key = JSON.stringify([p.id, p.name, p.zone, p.area, p.beds, (p.photos || []).map((f) => f.id)]);
+    const key = JSON.stringify([p.id, p.name, p.type, p.len, p.guests, p.zone, p.area, p.beds, (p.photos || []).map((f) => f.id)]);
     ui();
     if (key !== lastKey) { lastKey = key; renderPreview(); }
   }

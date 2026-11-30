@@ -7,7 +7,7 @@
  *   MaiarcPDF.make(prop, 'es'|'en', {quality, onStatus}) → Promise<Blob>
  *   MaiarcPDF.preview(prop, lang, onSlide)          → dibuja cada slide chico (vista previa)
  *
- * prop = {name, location, beds, baths, guests,
+ * prop = {name, location, beds, baths, guests, yacht?, len?, dur?   (yate: beds = camarotes, len = eslora en pies, dur = horas)
  *         desc:{es,en}, svc:{es:[],en:[]}, amen:{es:[],en:[]},
  *         photos:[ () => Promise<url> ]}   // una función por foto, devuelve la mejor versión disponible
  */
@@ -21,8 +21,15 @@
     preview: { W: 640, H: 453, q: 0.8 },
   };
   const T = {
-    es: { welcome: 'BIENVENIDOS', amen: 'AMENIDADES', svcL: 'SERVICIOS INCLUIDOS', amtL: 'COMODIDADES DESTACADAS', bed: 'DORMITORIOS', bath: 'BAÑOS', guest: 'HUÉSPEDES' },
-    en: { welcome: 'WELCOME', amen: 'AMENITIES', svcL: 'INCLUDED SERVICES', amtL: 'HIGHLIGHTED AMENITIES', bed: 'BEDROOMS', bath: 'BATHROOMS', guest: 'GUESTS' },
+    es: { welcome: 'BIENVENIDOS', amen: 'AMENIDADES', svcL: 'SERVICIOS INCLUIDOS', amtL: 'COMODIDADES DESTACADAS', bed: 'DORMITORIOS', bath: 'BAÑOS', guest: 'HUÉSPEDES',
+      len: 'ESLORA', cab: 'CAMAROTES', dur: 'HORAS', svcY: 'INCLUIDO EN LA SALIDA', amtY: 'A BORDO' },
+    en: { welcome: 'WELCOME', amen: 'AMENITIES', svcL: 'INCLUDED SERVICES', amtL: 'HIGHLIGHTED AMENITIES', bed: 'BEDROOMS', bath: 'BATHROOMS', guest: 'GUESTS',
+      len: 'LENGTH', cab: 'CABINS', dur: 'HOURS', svcY: 'INCLUDED IN YOUR CHARTER', amtY: 'ON BOARD' },
+  };
+  // Íconos extra para yates (mismo estilo que los de pdf-assets: círculo y trazo fino)
+  const YI = {
+    len: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTExIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjY5Ii8+PHBhdGggZD0iTTU4IDEwNGg4OGwtMTAgMTVINjZ6Ii8+PHBhdGggZD0iTTcwIDEwNGw5LTEzaDM2bDE3IDEzIi8+PHBhdGggZD0iTTg2IDkxbDUtOGgxOGw4IDgiLz48cGF0aCBkPSJNOTYgOThoMTBNMTEwIDk4aDgiLz48cGF0aCBkPSJNNjIgMTM0aDc2TTYyIDEzNGw2LTRNNjIgMTM0bDYgNE0xMzggMTM0bC02LTRNMTM4IDEzNGwtNiA0Ii8+PC9nPjwvc3ZnPg==',
+    dur: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTExIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjY5Ii8+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMTAwIiByPSIzNCIvPjxwYXRoIGQ9Ik0xMDAgODB2MjBsMTQgOSIvPjwvZz48L3N2Zz4=',
   };
 
   // TheSeasons solo tiene letras sin acentos ni ñ: se limpian en los textos que usan esa tipografía.
@@ -78,11 +85,17 @@
     const desc = ((prop.desc || {})[lang] || '').trim();
     const svc = bullets((prop.svc || {})[lang]);
     const amt = bullets((prop.amen || {})[lang]);
-    const feats = [
+    const Y = !!prop.yacht;
+    const feats = (Y ? [
+      { v: prop.len ? prop.len + ' FT' : '', l: L.len, icon: YI.len },
+      { v: prop.guests, l: L.guest, icon: A.icons.guest },
+      { v: prop.beds, l: L.cab, icon: A.icons.bed },
+      { v: prop.dur ? String(prop.dur).replace(/\s*(h|hs|horas?|hours?)\.?$/i, '') : '', l: L.dur, icon: YI.dur },
+    ] : [
       { v: prop.beds, l: L.bed, icon: A.icons.bed },
       { v: prop.baths, l: L.bath, icon: A.icons.bath },
       { v: prop.guests, l: L.guest, icon: A.icons.guest },
-    ].filter((f) => f.v !== null && f.v !== undefined && f.v !== '');
+    ]).filter((f) => f.v !== null && f.v !== undefined && f.v !== '');
     const getPhoto = prop.photos[slide.i];
     const [photo, logo, icons] = await Promise.all([
       getPhoto ? getPhoto().then(loadImg) : null,
@@ -137,10 +150,11 @@
       ctx.fillText(name, W / 2, H * 0.30);
       ctx.font = Math.round(H * 0.034) + 'px ' + TS + ',serif';
       ctx.fillText(plain(prop.location).toUpperCase(), W / 2, H * 0.40);
-      if (prop.beds) {
+      const corner = Y ? (prop.len ? prop.len + '  FT' : '') : (prop.beds ? prop.beds + '  ' + L.bed : '');
+      if (corner) {
         ctx.textAlign = 'right';
         ctx.font = '300 ' + Math.round(H * 0.038) + 'px Jost,sans-serif';
-        ctx.fillText(prop.beds + '  ' + L.bed, W - W * 0.033, H - H * 0.048);
+        ctx.fillText(corner, W - W * 0.033, H - H * 0.048);
       }
       drawLogo(W / 2, H - H * 0.038);
     } else if (slide.type === 'photo') {
@@ -197,8 +211,8 @@
           lines.forEach((ln, k) => { if (cy <= limit) { ctx.fillText(ln, px + H * 0.01, cy); cy += k < lines.length - 1 ? lh * 0.8 : lh; } });
         });
       };
-      if (svc.length) { section(L.svcL, svc, H * 0.88, H * 0.85); cy += H * 0.03; }
-      if (amt.length) section(L.amtL, amt, H * 0.88, H * 0.95);
+      if (svc.length) { section(Y ? L.svcY : L.svcL, svc, H * 0.88, H * 0.85); cy += H * 0.03; }
+      if (amt.length) section(Y ? L.amtY : L.amtL, amt, H * 0.88, H * 0.95);
     }
     return c;
   }
